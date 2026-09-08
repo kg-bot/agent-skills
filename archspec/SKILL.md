@@ -46,7 +46,7 @@ If the runtime supports additional capabilities, use them only as optional accel
 
 - **Parallel agents:** use only for independent discovery, review, or clearly separated design tasks.
 - **Fresh-context agents:** prefer them for adversarial review when available.
-- **Model routing:** use stronger reasoning models for architecture, security, money, concurrency, tenancy, privacy, and final review; faster/cheaper models may handle mechanical analysis or formatting.
+- **Model routing:** use stronger reasoning models for architecture, security, money, concurrency, tenancy, privacy, cross-module integration, and final review; faster/cheaper models may handle well-scoped mechanical or routine work. The lead model remains accountable for delegated work.
 - **Repository tools:** inspect the actual repository when available.
 - **Web/search tools:** use only when the user asks for current research or an external fact materially affects a decision.
 
@@ -379,6 +379,64 @@ Do not start implementation automatically.
 
 ---
 
+## Phase 8 — Implementation handoff
+
+Only after the user explicitly approves the architecture or feature design, create an implementation handoff using `templates/handoff.md` and `rules/implementation-handoff.md`.
+
+The handoff is still documentation/planning work. ArchSpec must not silently begin writing production code merely because approval was granted. If the user separately asks the current agent to implement, implementation may proceed under the approved handoff.
+
+The handoff must preserve:
+
+- the approved architecture baseline and relevant commit/revision when known;
+- the dependency DAG and current implementation wave;
+- explicit task/module/file ownership;
+- relevant ADR/design references;
+- invariants and acceptance criteria;
+- tests and quality gates;
+- stop conditions between waves;
+- escalation rules for architecture/security/data-integrity changes;
+- and an adaptive, provider-neutral model-routing policy when the runtime supports multiple models or delegated agents.
+
+### Model-routing policy for implementation
+
+Do not assume that the most capable or expensive model should perform every task. When model routing is available, the handoff must instruct the implementation coordinator to deliberately choose models according to risk and reasoning needs.
+
+Reserve the lead/strong reasoning model for work such as:
+
+- architectural decisions or deviations;
+- cross-module integration and contract changes;
+- domain invariants and state-machine changes;
+- security, authentication, authorization, tenancy, and privacy;
+- money, pricing, billing, settlement, or other financial correctness;
+- concurrency, transactions, locking, retries, and idempotency;
+- difficult debugging spanning multiple subsystems;
+- resolving ambiguous or conflicting requirements;
+- and final integration/adversarial review.
+
+Prefer capable faster/cheaper models for well-specified, isolated work such as:
+
+- straightforward migrations and persistence;
+- conventional CRUD and validation;
+- ordinary UI/component work;
+- factories, fixtures, and seed data;
+- repetitive or mechanical tests;
+- mechanical refactors;
+- documentation updates;
+- repository exploration;
+- and other tasks whose contracts and acceptance criteria are already explicit.
+
+Never route a task to a weaker model merely to reduce cost when it has meaningful architecture, security, financial, tenancy, concurrency, privacy, or data-integrity risk.
+
+Delegated tasks must include exact scope, ownership, relevant architecture references, invariants, acceptance criteria, expected tests, and an instruction not to modify unrelated areas.
+
+Escalate delegated work back to the lead model when the worker discovers ambiguity, needs to change an approved contract, crosses an unexpected module boundary, encounters a security/data-integrity concern, or cannot satisfy the required checks.
+
+The lead model/coordinator remains responsible for reviewing and integrating delegated work. If the runtime exposes the actual model used for delegated tasks, the implementation report should record the significant task, model, and routing rationale.
+
+If model routing or subagents are unavailable, execute the same task plan sequentially with the current model. Correctness must never depend on multi-model support.
+
+---
+
 ## Feature Design workflow
 
 For an existing project feature, create:
@@ -475,4 +533,3 @@ Architecture is ready for implementation only when:
 - implementation dependencies are explicit;
 - unresolved gates are attached to the correct future milestone;
 - and a human has approved proceeding.
-

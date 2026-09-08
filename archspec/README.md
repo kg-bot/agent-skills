@@ -78,6 +78,7 @@ Do not modify global architecture unless architecture impact is detected.
 - strong adversarial review
 - dependency-aware implementation planning
 - safe for parallel agent workflows
+- adaptive provider-neutral model routing in implementation handoffs
 - minimal assumptions about language/framework/database/cloud
 
 ## Repository integration
