@@ -6,6 +6,38 @@ Skills in this repository follow the open **Agent Skills** `SKILL.md` format and
 
 ## Available skills
 
+### Project Continuity
+
+[Read the workflow](project-continuity/SKILL.md) · [Record templates](project-continuity/references/records.md) · [Download project-continuity.zip](https://raw.githubusercontent.com/kg-bot/agent-skills/main/downloads/project-continuity.zip)
+
+Resume projects across conversations, branches and tools. Preserve decisions and their reasons, distinguish local changes from published work, check for stale evidence and give the next session a concrete action. Reuse existing project notes or start with a short `docs/HANDOFF.md`. Without write access the assistant returns a paste-ready checkpoint.
+
+#### Install Project Continuity
+
+For Claude Code and Codex across projects, run with Node.js and npm installed.
+
+```bash
+npx skills add kg-bot/agent-skills --skill project-continuity --agent claude-code codex --global
+```
+
+Keep one agent name to target just that client. Omit `--global` for the current project. Use `/project-continuity` in Claude Code or `$project-continuity` in Codex.
+
+- **Claude Web and Claude Desktop** — upload the Project Continuity ZIP under **Customize → Skills → Create skill** and enable it. If Desktop lacks the upload option, use [Claude Web](https://claude.ai/customize) in the same workspace.
+- **ChatGPT** — in **Plugins → Skills** or **Skills**, select **Add → Upload from your computer** when available. Check for an existing installation before uploading.
+- **Manual fallback** — attach both Markdown files to a private project and ask the assistant to follow SKILL.md. Update uploaded copies separately when the source changes.
+
+#### Use across sessions
+
+Before switching chats, try the following.
+
+> Use project-continuity to update the project handoff. Preserve decisions, open risks, verification results and local-only work. Give me a copy-ready continuation prompt.
+
+In a new session, paste the generated prompt and grant access to the project records. The skill cannot see unavailable files or run in the background. For recurring use, add this guidance to your project instructions.
+
+> Use project-continuity when resuming work or reaching a milestone. Reconcile the active handoff with current evidence before editing. Keep authorized checkpoints up to date. Exclude secrets and private tester links.
+
+This skill works independently of ArchSpec and Product Validation. Keep project records in the target project, outside this public skills collection.
+
 ### Product Validation
 
 [Read the workflow](product-validation/SKILL.md) · [Download product-validation.zip](https://raw.githubusercontent.com/kg-bot/agent-skills/main/downloads/product-validation.zip)
@@ -248,7 +280,11 @@ ArchSpec does not begin implementation automatically. Architecture/design work s
 ```text
 agent-skills/
 ├── README.md
+├── downloads/project-continuity.zip
 ├── downloads/product-validation.zip
+├── project-continuity/
+│   ├── SKILL.md
+│   └── references/
 ├── product-validation/
 │   ├── SKILL.md
 │   └── references/
