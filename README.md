@@ -6,6 +6,52 @@ Skills in this repository follow the open **Agent Skills** `SKILL.md` format and
 
 ## Available skills
 
+### Product Validation
+
+[Read the workflow](product-validation/SKILL.md) · [Download product-validation.zip](https://raw.githubusercontent.com/kg-bot/agent-skills/main/downloads/product-validation.zip)
+
+Decide whether a product deserves more time or money. Test the problem, compare alternatives, plan a private pilot, recruit independent buyers and separate stated interest from real sales. Includes [English and Serbian outreach](product-validation/references/fieldwork.md) and [project records with a worked example](product-validation/references/records.md).
+
+Use it before ArchSpec when the business case is uncertain. The two skills work independently.
+
+#### Claude Code and Codex
+
+With Node.js and npm installed, run this once to install for both agents across projects.
+
+```bash
+npx skills add kg-bot/agent-skills --skill product-validation --agent claude-code codex --global
+```
+
+For one agent, keep just its name after `--agent`. Omit `--global` for a project install. The [skills CLI](https://github.com/vercel-labs/skills) runs through npm. This repository requires no separate npm package.
+
+- Claude Code — use `/product-validation` followed by your question.
+- Codex — use `$product-validation` followed by your question.
+- For manual installation, extract the skill folder under `~/.claude/skills/` or `~/.agents/skills/` respectively. Check that `product-validation/SKILL.md` sits directly beneath that location.
+
+#### Claude Web and Claude Desktop
+
+1. Download the single-skill ZIP above. Keep the ZIP intact.
+2. Open **Customize → Skills**. Choose **+ → Create skill → Upload a skill** and select the ZIP. Enable it.
+3. If Desktop lacks the upload control, use [Claude Web](https://claude.ai/customize) in the same account and workspace, then check the Desktop skills list. Check workspace permission and code execution settings if unavailable. See [Anthropic’s guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+#### ChatGPT
+
+In an account with [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) enabled, open **Skills** (under **Plugins** in some clients). Choose **Add → Upload from your computer** and select the single-skill archive. Check for an existing copy first. If uploads are unavailable, attach the three Markdown files from the extracted folder to a project and ask ChatGPT to follow SKILL.md. This fallback only applies in that project.
+
+#### Verify and reuse
+
+Start a new conversation and try this prompt.
+
+> Use product-validation. Eight people tried my prototype, three said they would pay and nobody saw a checkout. What can I conclude and what should I test next?
+
+Expect the assistant to separate interest from payment and recommend a bounded test. Natural-language activation depends on the client. For consistent project kickoffs, add this line to your personal instructions or project guidance.
+
+> When evaluating a new product or deciding whether to invest more, use product-validation. Resume from existing evidence and record decisions in docs/validation/ when authorized.
+
+Use `npx skills update` for CLI-managed installations. Update uploaded copies separately. Review local changes before replacing them.
+
+Maintainers can regenerate the upload archive from the repository root with `git archive --format=zip -o downloads/product-validation.zip HEAD product-validation` after committing the skill source. Include the refreshed archive with each change.
+
 ### ArchSpec
 
 `archspec/`
@@ -202,6 +248,10 @@ ArchSpec does not begin implementation automatically. Architecture/design work s
 ```text
 agent-skills/
 ├── README.md
+├── downloads/product-validation.zip
+├── product-validation/
+│   ├── SKILL.md
+│   └── references/
 └── archspec/
     ├── SKILL.md
     ├── README.md
